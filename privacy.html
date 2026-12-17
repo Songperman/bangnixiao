@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐私政策 · 帮你滑</title>
+<meta name="description" content="帮你滑隐私政策：不收集、不上传任何个人信息，所有数据只保存在你的设备本地。">
+<style>
+  :root{
+    --bg:#F7F8FA; --surf:#FFFFFF; --line:#E3E6EB; --line2:#D5D9E0;
+    --tx:#14161A; --tx2:#5A6270; --tx3:#8B93A0;
+    --acc:#FF5A36;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A0B0D; --surf:#14161C; --line:#24282F; --line2:#2E333C;
+      --tx:#E9EBEF; --tx2:#A8AFBA; --tx3:#6B7280;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--tx);
+    font:15px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:680px;margin:0 auto;padding:40px 20px 64px}
+
+  h1{font-size:28px;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+  .meta{color:var(--tx3);font-size:12.5px;margin:0 0 28px}
+
+  h2{font-size:16px;margin:34px 0 10px;font-weight:700;
+     padding-top:22px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:none;padding-top:0}
+  h3{font-size:14px;margin:18px 0 6px;font-weight:600;color:var(--tx)}
+  p{margin:0 0 12px;color:var(--tx2)}
+  strong{color:var(--tx);font-weight:600}
+  ul{margin:0 0 12px;padding-left:20px;color:var(--tx2)}
+  li{margin:5px 0}
+  code{font-family:ui-monospace,Menlo,monospace;background:var(--surf);
+       border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--tx)}
+
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--surf);font-weight:600;color:var(--tx)}
+  td{color:var(--tx2)}
+
+  .note{background:var(--surf);border-left:3px solid var(--acc);
+        padding:12px 15px;margin:14px 0;color:var(--tx2);font-size:13.5px;border-radius:0 8px 8px 0}
+  .fill{background:rgba(255,90,54,.10);border:1px dashed var(--acc);
+        border-radius:6px;padding:0 6px;color:var(--acc);font-weight:600}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+         color:var(--tx3);font-size:12.5px}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(255,90,54,.35)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>隐私政策</h1>
+  <p class="meta">适用产品：帮你滑（Android）　·　生效日期：2026 年 12 月　·　版本 v1</p>
+
+  <div class="note">
+    一句话概括：<strong>这个应用不收集、不上传你的任何个人信息。</strong>
+    所有设置和使用记录只保存在你自己的手机里；除了你自己配置的「检查更新」地址，它不联网。
+  </div>
+
+  <h2>一、我们是谁</h2>
+  <p>本应用由以下主体开发并运营：</p>
+  <ul>
+    <li>运营者：<span class="fill">请填入公司全称</span></li>
+    <li>统一社会信用代码：<span class="fill">请填入 18 位代码</span></li>
+    <li>联系邮箱：<span class="fill">请填入联系邮箱</span></li>
+  </ul>
+
+  <h2>二、我们不收集哪些信息</h2>
+  <p>本应用<strong>没有</strong>以下任何一项：</p>
+  <ul>
+    <li>账号体系（注册、登录、手机号绑定均不需要）</li>
+    <li>埋点统计、行为分析、崩溃上报</li>
+    <li>广告 SDK、推送 SDK、统计 SDK</li>
+    <li>任何第三方组件或依赖库</li>
+  </ul>
+  <p>应用内没有广告位，也不会向任何第三方出售、共享或转让你的信息。</p>
+
+  <h2>三、应用会申请哪些权限，分别在什么时候用</h2>
+
+  <table>
+    <tr>
+      <th style="width:30%">权限</th>
+      <th>用途与启用时机</th>
+    </tr>
+    <tr>
+      <td>无障碍服务</td>
+      <td>
+        用于<strong>读取当前页面的滚动结构</strong>并<strong>模拟手指滑动</strong>，这是本应用的核心功能。<br>
+        <strong>仅在你点击「到底」按钮之后启用</strong>，滑动结束后立即停止读取界面内容。
+        该权限由 Android 系统强制要求用户手动开启，任何应用都无法代为开启。
+      </td>
+    </tr>
+    <tr>
+      <td>显示在其他应用上层</td>
+      <td>用于显示悬浮圆球与控制面板。不点击悬浮球时，它不遮挡、不读取任何内容。</td>
+    </tr>
+    <tr>
+      <td>通知</td>
+      <td>用于显示滑动进度和「无障碍已断开」提醒。拒绝该权限不影响任何核心功能。</td>
+    </tr>
+    <tr>
+      <td>网络访问</td>
+      <td>
+        仅在你<strong>主动点击「检查更新」</strong>时，访问<strong>你自己配置的更新地址</strong>。
+        该地址为空时，应用不发起任何网络请求。
+      </td>
+    </tr>
+    <tr>
+      <td>安装未知应用</td>
+      <td>仅用于把下载完成的更新包交给系统安装器。安装过程完全由系统界面完成，应用不会静默安装任何内容。</td>
+    </tr>
+  </table>
+
+  <h3>我们不会申请的权限</h3>
+  <p>通讯录、短信、通话记录、精确或粗略位置、相册、麦克风、摄像头、日历、通讯记录、设备标识符（IMEI / OAID / Android ID）——<strong>以上权限一律不申请</strong>。</p>
+
+  <h2>四、数据存储在哪里</h2>
+  <p>应用的以下数据<strong>只保存在你的设备本地</strong>（Android 应用私有存储目录），不会上传到任何服务器：</p>
+  <ul>
+    <li>你设置的滑动参数（速度、方式、方向、幅度、是否到底自动停）</li>
+    <li>悬浮球的位置与展开状态</li>
+    <li>授权状态（是否已解锁完整版、到期时间）</li>
+    <li>更新地址配置</li>
+  </ul>
+  <p>这些数据<strong>不加密、不带身份信息</strong>，因为它们从不离开你的手机。其他应用无法读取。</p>
+
+  <h3>如何删除这些数据</h3>
+  <p>在系统「设置 → 应用管理 → 帮你滑」中选择<strong>清除数据</strong>，或直接<strong>卸载应用</strong>，上述数据会被系统一并删除，不留残留。</p>
+
+  <h2>五、网络请求说明</h2>
+  <p>本应用只有一处可能联网：<strong>检查更新</strong>。具体过程如下：</p>
+  <ul>
+    <li>请求目标：<strong>你自己填写</strong>的更新清单地址（例如你自己的服务器或对象存储）</li>
+    <li>请求内容：一个 JSON 文件，包含版本号、下载地址与更新说明</li>
+    <li>频率：启动时最多每 24 小时自动检查一次（带随机延迟），也可手动点击触发</li>
+    <li>下载安装包后，应用会<strong>校验签名指纹</strong>，与你当前安装的版本不一致时拒绝安装</li>
+  </ul>
+  <div class="note">
+    更新地址为空时，应用<strong>完全不发起网络请求</strong>。你可以随时在「我的 → 版本 → 长按」中清空该地址来彻底关闭联网功能。
+  </div>
+
+  <h2>六、关于在目标应用中的操作</h2>
+  <p>本应用通过系统无障碍服务模拟滑动，操作发生在<strong>你当前正在使用的其他应用</strong>中。我们：</p>
+  <ul>
+    <li>不读取、不保存、不上传这些应用的页面内容</li>
+    <li>不获取、不保存你在这些应用中的账号信息</li>
+    <li>仅根据页面结构判断「是否还能继续下滑」，判断完成后立即丢弃</li>
+  </ul>
+  <p>是否使用本应用、以及在哪些应用中使用，由你自行决定并承担相应后果。请遵守目标应用的用户协议。</p>
+
+  <h2>七、未成年人保护</h2>
+  <p>本应用不面向 14 周岁以下的儿童，也不会主动收集任何未成年人的个人信息。若你是未成年人，请在监护人陪同下阅读本政策并使用本应用。</p>
+
+  <h2>八、政策更新</h2>
+  <p>如果本政策的实质性内容发生变化（例如新增了需要收集信息的服务），我们会在应用内以显著方式提示，并在本页更新生效日期。建议你在升级应用后回看本页。</p>
+
+  <h2>九、联系我们</h2>
+  <p>对本政策或个人信息处理有任何疑问、意见或投诉，可通过以下方式联系：</p>
+  <ul>
+    <li>邮箱：<span class="fill">请填入联系邮箱</span></li>
+    <li>我们会在 15 个工作日内回复</li>
+  </ul>
+
+  <footer>
+    帮你滑 · 隐私政策 v1 · 生效日期 2026 年 12 月<br>
+    <a href="./index.html">返回下载页</a>
+  </footer>
+
+</div>
+</body>
+</html>
