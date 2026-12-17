@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>帮你滑 · 一键滑到长列表最底</title>
+<meta name="description" content="帮你滑：把几百屏的长列表一键滑到最底部，直接翻到你最早收藏的那条。Android 本地工具，不收集任何信息。">
+<style>
+  :root{
+    --ink:#0A0B0D; --surf:#111319; --surf2:#171A21;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --tx:#F2F4F7; --tx2:#A8AFBA; --tx3:#6B7280;
+    --acc:#FF5A36; --ok:#3DD68C;
+    --r:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--ink); color:var(--tx);
+    font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* ---------- 顶部 ---------- */
+  header{padding:48px 0 36px}
+  .mark{
+    width:64px;height:64px;border-radius:18px;background:var(--acc);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:700;color:#fff;line-height:1;
+    box-shadow:0 12px 32px rgba(255,90,54,.28);
+  }
+  h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 0;font-weight:700}
+  .lede{margin:12px 0 0;color:var(--tx2);font-size:15px;max-width:34em}
+  .meta{margin-top:16px;color:var(--tx3);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .meta b{color:var(--tx2);font-weight:600}
+
+  /* ---------- 按钮 ---------- */
+  .dl{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    height:52px;margin-top:26px;border-radius:12px;
+    background:var(--acc);color:#fff;font-size:16px;font-weight:600;
+    text-decoration:none;border:none;
+    transition:transform .12s ease,filter .12s ease;
+    box-shadow:0 10px 26px rgba(255,90,54,.24);
+  }
+  .dl:active{transform:scale(.985);filter:brightness(.95)}
+  .after{margin-top:12px;color:var(--tx3);font-size:12px;text-align:center}
+  .after a{color:var(--tx2)}
+
+  /* ---------- 分区 ---------- */
+  section{padding:30px 0;border-top:1px solid var(--line)}
+  h2{font-size:12px;letter-spacing:.18em;color:var(--tx3);font-weight:700;margin:0 0 18px;text-transform:uppercase}
+
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{
+    counter-increment:s;position:relative;padding:14px 0 14px 42px;
+    border-bottom:1px solid var(--line);color:var(--tx2);font-size:14.5px;
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:13px;
+    width:26px;height:26px;border-radius:50%;background:var(--surf2);
+    color:var(--tx2);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps b{color:var(--tx);font-weight:600}
+
+  /* ---------- 折叠说明 ---------- */
+  details{
+    background:var(--surf);border:1px solid var(--line);border-radius:var(--r);
+    margin-bottom:10px;overflow:hidden;
+  }
+  details[open]{border-color:var(--line2)}
+  summary{
+    padding:15px 16px;cursor:pointer;font-weight:600;font-size:14.5px;
+    display:flex;justify-content:space-between;align-items:center;list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--tx3);font-weight:400;font-size:16px}
+  details[open] summary::after{content:"－"}
+  .body{padding:0 16px 16px;color:var(--tx2);font-size:14px}
+  .body ol{margin:8px 0 0;padding-left:20px}
+  .body li{margin:6px 0}
+  .body code{overflow-wrap:anywhere;
+    background:var(--surf2);border:1px solid var(--line);border-radius:6px;
+    padding:1px 6px;font-size:12.5px;color:var(--tx);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .tip{
+    margin-top:12px;padding:11px 13px;border-radius:10px;
+    background:rgba(255,90,54,.09);border:1px solid rgba(255,90,54,.28);
+    color:#FFB9A5;font-size:13px;
+  }
+
+  /* ---------- 权限表 ---------- */
+  .row{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{flex:0 0 96px;font-weight:600;font-size:14px}
+  .row .v{flex:1;color:var(--tx2);font-size:14px}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin:0;padding:0;list-style:none}
+  .faq li{padding:15px 0;border-bottom:1px solid var(--line)}
+  .faq li:last-child{border-bottom:none}
+  .q{font-weight:600;font-size:14.5px;margin:0 0 6px}
+  .a{color:var(--tx2);font-size:14px;margin:0}
+
+  footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px;text-align:center}
+  footer a{color:var(--tx2);text-decoration:none;border-bottom:1px solid var(--line2)}
+  .ok{color:var(--ok)}
+  code.sha{word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--tx3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">↓</div>
+    <h1>帮你滑</h1>
+    <p class="lede">把几百屏的长列表一路滑到最底，直接翻到你<strong>最早</strong>收藏的那条。不用再一屏一屏地划。</p>
+    <div class="meta">
+      <b id="ver">v1.27.0</b> · <span id="size">113 KB</span> · <b>Android 7.0 及以上</b> · <span id="date">2026-12-04</span>
+    </div>
+
+    <a class="dl" href="download/bangnixiao.apk" download>下载 APK</a>
+    <p class="after">下载后直接安装。首次安装会被系统提示"风险应用"，属正常现象——<a href="#install">见下方说明</a></p>
+  </header>
+
+  <section>
+    <h2>三步用起来</h2>
+    <ol class="steps">
+      <li><b>装好打开</b>，跟着引导开启两个开关（无障碍、悬浮窗）</li>
+      <li><b>点「启动悬浮按钮」</b>，屏幕上会出现一个小圆球</li>
+      <li>切回目标应用，打开任意长列表 → 点小圆球 → 点<b>「到底」</b>，等它自己滑完</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>适用于什么样的页面</h2>
+    <p style="color:var(--tx2);font-size:14px;margin:0 0 14px">
+      判断标准只有一条：<strong>这个列表没有排序、也不能一键跳到最早</strong>，
+      想看更早的内容只能靠手指一屏一屏往下翻。
+    </p>
+    <div class="row">
+      <div class="k">没有倒序</div>
+      <div class="v">列表只有「往下翻」一种浏览方式，找不到「按时间排序」「跳到末尾」这类入口</div>
+    </div>
+    <div class="row">
+      <div class="k">内容量很大</div>
+      <div class="v">动辄几百上千条，手动翻到底要看几分钟甚至更久</div>
+    </div>
+    <div class="row">
+      <div class="k">想找最早的那条</div>
+      <div class="v">目标是「很久以前的记录」，而不是最近的内容</div>
+    </div>
+    <div class="row">
+      <div class="k">常见形态</div>
+      <div class="v">信息流、收藏夹、相册、订单记录、聊天记录、播放列表等各类可连续滚动的长列表</div>
+    </div>
+    <p style="color:var(--tx3);font-size:12.5px;margin:14px 0 0">
+      具体支持哪些页面由你自己判断——只要满足上面的条件就能用。
+      列表是上下滑的就选「上下」，是左右横滑的就选「左右」，方向在设置里切换。
+    </p>
+  </section>
+  <section id="install">
+    <h2>安装时被拦截？</h2>
+    <p style="color:var(--tx2);font-size:14px;margin:0 0 16px">
+      手机厂商会对<strong>所有非应用商店的安装包</strong>统一提示风险，不是针对这个 App。
+      按你的手机品牌点开下面一项，照着做即可。
+    </p>
+
+    <details open>
+      <summary>vivo / iQOO（OriginOS）</summary>
+      <div class="body">
+        <ol>
+          <li>弹窗出现时点 <code>继续安装</code> → <code>仍然安装</code></li>
+          <li>若被「纯净模式」拦下：设置 → 安全 → <code>纯净模式</code> → 关闭</li>
+          <li>若提示「禁止安装未知应用」：设置 → 应用与权限 → 应用管理 → 右上角两点 → <code>安装未知应用</code> → 允许你所用的浏览器或文件管理器</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>小米 / Redmi（HyperOS / MIUI）</summary>
+      <div class="body">
+        <ol>
+          <li>弹窗中点 <code>继续安装</code> → <code>仍要安装</code></li>
+          <li>若被拦截：设置 → 应用设置 → 授权管理 → <code>安装未知应用</code> → 允许来源</li>
+          <li>安全中心的「病毒扫描」提示可忽略，或加入白名单</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>OPPO / 一加 / realme（ColorOS）</summary>
+      <div class="body">
+        <ol>
+          <li>设置 → 安全 → <code>安装外部来源应用</code> → 允许来源</li>
+          <li>或在安装弹窗中直接点 <code>仍要安装</code></li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>华为 / 荣耀（HarmonyOS / MagicOS）</summary>
+      <div class="body">
+        <ol>
+          <li>设置 → 安全 → 更多安全设置 → <code>外部来源应用下载</code> → 允许</li>
+          <li>安装时若提示「应用未经华为检测」，选择 <code>继续安装</code></li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>三星 / 其他原生 Android</summary>
+      <div class="body">
+        <ol>
+          <li>设置 → 应用程序 → 特殊访问权限 → <code>安装未知应用</code> → 允许来源</li>
+          <li>若提示「Play 保护机制已阻止」，点 <code>仍然安装</code></li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="tip">
+      还装不上？大概率是<strong>在微信 / QQ 里直接点开了安装包</strong>——它们的内置浏览器会拦截。
+      请点右上角「…」→「用其他应用打开」→ 存到文件管理器，再从文件管理器安装。
+    </div>
+  </section>
+
+  <section>
+    <h2>它要哪些权限，为什么</h2>
+    <div class="row">
+      <div class="k">无障碍服务</div>
+      <div class="v">读取当前页面的滚动结构、模拟滑动。<strong>只在你点「到底」之后使用</strong>，随时可在系统设置里关闭。</div>
+    </div>
+    <div class="row">
+      <div class="k">悬浮窗</div>
+      <div class="v">显示那个小圆球和三个按钮（到底 / 暂停 / 结束）。</div>
+    </div>
+    <div class="row">
+      <div class="k">通知</div>
+      <div class="v">滑动时显示进度；关掉也能用，只是看不到进度。</div>
+    </div>
+    <div class="row">
+      <div class="k">网络</div>
+      <div class="v">只在你点「检查更新」时访问更新地址。<strong>地址为空时永不联网。</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>隐私</h2>
+    <p style="color:var(--tx2);font-size:14px;margin:0">
+      没有账号、没有埋点统计、没有广告 SDK、没有第三方组件。
+      你的设置、参数、使用记录<strong>全部只存在这台手机本地</strong>，不上传到任何服务器。
+      滑动时读取的页面内容只用于判断"还能不能继续滑"，不会被保存或发送。
+    </p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <ul class="faq">
+      <li>
+        <p class="q">会不会被应用判定为异常？</p>
+        <p class="a">它模拟的是人手滑动，频率比你手动刷还低，不涉及登录态、不调用任何应用的接口。但自动化操作可能不符合目标应用的《用户协议》，是否使用由你自行判断。</p>
+      </li>
+      <li>
+        <p class="q">为什么滑到一半就停了？</p>
+        <p class="a">多数是目标应用正在加载下一批内容。它会在内容出现后继续，不需要你干预；如果确实停住了，点面板上的「到底」重来一次即可。</p>
+      </li>
+      <li>
+        <p class="q">iPhone 能用吗？</p>
+        <p class="a">不能。iOS 不向第三方开放这类系统级的界面操作权限，所以只提供 Android 版本（Android 7.0 及以上）。iPad 同样不适用。</p>
+      </li>      <li>
+        <p class="q">怎么更新？</p>
+        <p class="a">应用内「设置 → 版本 → 检查更新」。新包会校验签名与当前版本一致才允许安装，防止被替换成别的程序。</p>
+      </li>
+      <li>
+        <p class="q">怎么彻底卸载？</p>
+        <p class="a">先在应用内点「结束」关掉悬浮按钮，再在系统里卸载。若之前开过无障碍，卸载后系统会自动移除该项授权。</p>
+      </li>
+      <li>
+        <p class="q">收费吗？</p>
+        <p class="a" id="price">免费版单次最多滑 100 屏，够日常用。App 内可直接升级完整版：<strong>¥1 / 24 小时</strong>不限屏数，<strong>¥3 / 永久</strong>不限屏数（首发价）。两档都含后续更新。</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>帮你滑 · 本地工具 · 不收集任何信息</div>
+    <div style="margin-top:10px">
+      <a href="mailto:hello@example.com">联系作者</a>
+     　·　<a href="privacy.html">隐私政策</a>
+    </div>
+    <div style="margin-top:16px">
+      SHA-256 <code class="sha" id="sha">安装前可自行校验</code>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// 有 update.json 时用真实版本号/更新日志覆盖页面上的默认值
+fetch('update.json', { cache: 'no-store' }).then(function (r) {
+  return r.ok ? r.json() : null;
+}).then(function (u) {
+  if (!u) return;
+  if (u.versionName) document.getElementById('ver').textContent = 'v' + u.versionName;
+  if (u.size) document.getElementById('size').textContent = u.size;
+  if (u.date) document.getElementById('date').textContent = u.date;
+  if (u.sha256) document.getElementById('sha').textContent = u.sha256;
+  if (u.apkUrl) document.querySelector('.dl').setAttribute('href', u.apkUrl);
+}).catch(function () { /* 静态页面拿不到就用默认值 */ });
+</script>
+</body>
+</html>
