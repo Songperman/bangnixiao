@@ -1,10 +1,10 @@
 {
-    "versionCode":  67,
-    "versionName":  "1.34.24",
+    "versionCode":  69,
+    "versionName":  "1.34.26",
     "apkUrl":  "download/bangnixiao.apk",
     "changelog":  "常规更新",
     "force":  false,
-    "sha256":  "dcbe31c3f8b44ffd7f61dca2ef3d4a7a3822ab11e2a87982ac9dc97522f4201e",
-    "size":  "197 KB",
+    "sha256":  "82ae0665ab31c0e42393a60d315e8d424131b7ba58fb369a9e017bb639ae86f1",
+    "size":  "201 KB",
     "date":  "2026-12-27"
 }
